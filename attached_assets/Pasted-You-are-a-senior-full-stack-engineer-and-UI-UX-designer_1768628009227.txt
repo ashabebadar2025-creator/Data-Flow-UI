@@ -1,0 +1,242 @@
+You are a senior full-stack engineer and UI/UX designer.
+
+Create a fully professional, production-ready Minecraft plugin website
+called **“BetterPlugins Hub”**, inspired by Modrinth and Replit.
+
+────────────────────────────
+TECH STACK (MANDATORY)
+────────────────────────────
+1. Next.js (App Router)
+2. TypeScript
+3. Tailwind CSS
+4. Framer Motion
+5. Google OAuth (Google Sign-In only)
+6. Modern SaaS dashboard architecture
+7. Ready for Google IDX environment
+
+────────────────────────────
+PROJECT GOAL
+────────────────────────────
+A premium Minecraft Paper plugin platform to showcase and download
+high-quality plugins like:
+- BetterSeason
+- BetterLogin
+
+Future-ready for backend (Prisma / Firebase / Supabase).
+
+────────────────────────────
+DESIGN SYSTEM
+────────────────────────────
+- Dark theme (default)
+- Background: near-black / deep navy
+- Subtle pixel-grid texture
+- Primary text: white
+- Accent: Emerald Green (#2ECC71)
+- Secondary: Blue (#3B82F6)
+- Rounded corners: rounded-xl
+- Soft glow shadow on hover
+- Fonts:
+  - Headings: Poppins or Montserrat
+  - Body: Inter or Roboto
+  - Code: JetBrains Mono
+
+────────────────────────────
+AUTHENTICATION (REPLIT STYLE)
+────────────────────────────
+Create a `/login` page exactly like Replit:
+
+UI:
+- Centered dark card
+- Title: “Log in to BetterPlugins Hub”
+- ONE button only:
+  [ G ] Continue with Google
+- No email/password
+- No signup/login toggle
+- Hover: slight scale + emerald glow
+
+Flow:
+1. User clicks “Continue with Google”
+2. Google OAuth popup opens
+3. On success:
+   - Redirect to home
+4. First login:
+   - Auto create user
+   - Show modal to choose username
+5. Store:
+   - name
+   - avatar
+   - username
+   - role (USER / ADMIN)
+
+────────────────────────────
+ROLE SYSTEM
+────────────────────────────
+- USER:
+  - Download plugins
+  - Submit reviews & suggestions
+- ADMIN:
+  - Full website control
+
+Admin access:
+- Google email whitelist OR role === ADMIN
+- Non-admin redirected from /admin
+
+────────────────────────────
+NAVBAR
+────────────────────────────
+- Sticky top navbar
+- Left:
+  - BP block-style logo
+  - Text: BetterPlugins
+- Right:
+  Home | Plugins | Docs | Support | Discord
+- Active link highlight
+- Mobile responsive menu
+- User avatar when logged in
+
+────────────────────────────
+HERO SECTION
+────────────────────────────
+- Centered 3D Minecraft-style block logo with “BP”
+- Title:
+  BETTERPLUGINS (white)
+  HUB (green)
+- Subtitle:
+  “Download the Best Paper Minecraft Plugins”
+- Buttons:
+  - Primary: Explore Our Plugins
+  - Secondary: Join Discord
+- Subtle animated pixel particles
+- Framer Motion fade & slide animations
+
+────────────────────────────
+FEATURED PLUGINS SECTION
+────────────────────────────
+Grid-based plugin cards.
+
+Each card includes:
+- Plugin icon
+- Plugin name
+- Short description
+- Minecraft version badges
+- Category tag (Gameplay / Admin)
+- View / Download button
+
+Initial plugins:
+- BetterSeason – Dynamic seasons system
+- BetterLogin – Secure login & auth plugin
+
+Hover effects:
+- Lift animation
+- Soft glow
+- Image zoom
+
+────────────────────────────
+PLUGIN DETAILS PAGE
+────────────────────────────
+Route: `/plugins/[slug]`
+
+Tabbed layout:
+1. Overview
+2. Versions
+3. Docs
+4. Changelog
+
+Include:
+- Screenshot gallery
+- Commands & permissions
+- Installation guide
+- Download button
+
+────────────────────────────
+REVIEW & SUGGESTION PAGE
+────────────────────────────
+Route: `/feedback`
+
+User features:
+- Google login required
+- Auto user name & avatar
+- Star rating (1–5)
+- Type selector:
+  - Review
+  - Bug report
+  - Feature suggestion
+- Message textarea
+- Smooth submit animation
+
+────────────────────────────
+ADMIN DASHBOARD (FULL CONTROL)
+────────────────────────────
+Route: `/admin` (hidden & protected)
+
+Admin can do EVERYTHING:
+
+1️⃣ Plugin Management
+- Add new plugin
+- Edit plugin
+- Delete plugin
+- Upload screenshots
+- Manage versions
+- Set category
+- Hide / show plugin
+
+2️⃣ Plugin Content
+- Edit Overview / Docs / Changelog
+- Manage commands & permissions
+- Change download links
+
+3️⃣ Reviews & Suggestions
+- View all feedback
+- Filter by type
+- Delete feedback
+- Mark as resolved
+- Hide public reviews
+
+4️⃣ Global Website Settings
+- Change Discord link
+- Change GitHub / YouTube links
+- Edit Hero text
+- Enable announcement banner
+
+5️⃣ User Management
+- View users
+- Assign ADMIN role
+- Future-ready ban / restrict
+
+Admin UI must look like a modern SaaS panel
+(cards, tables, modals).
+
+────────────────────────────
+FOOTER
+────────────────────────────
+- BP logo
+- Short description
+- Quick links
+- Discord, GitHub, YouTube icons
+- Copyright
+
+────────────────────────────
+CODE QUALITY
+────────────────────────────
+- Clean reusable components
+- SEO-friendly metadata
+- Fully responsive
+- Tailwind best practices
+- App Router structure
+- Ready for real backend integration
+
+────────────────────────────
+FINAL OUTPUT
+────────────────────────────
+Generate:
+- Full Next.js project structure
+- Example components:
+  Navbar
+  Hero
+  PluginCard
+  Footer
+  Login page
+  Admin dashboard layout
+
+The result must feel premium, modern,
+and Modrinth + Replit inspired.
