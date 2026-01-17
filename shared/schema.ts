@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, boolean, timestamp, jsonb, primaryKey } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, timestamp, jsonb, varchar } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 import { users } from "./models/auth";
@@ -30,6 +30,9 @@ export const plugins = pgTable("plugins", {
   imageUrl: text("image_url").notNull(),
   authorId: text("author_id").notNull(), // FK to users.id
   isPublished: boolean("is_published").default(false),
+  docs: text("docs"), // Plugin documentation
+  commands: jsonb("commands"), // List of commands and permissions
+  installation: text("installation"), // Installation guide
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -55,6 +58,14 @@ export const feedback = pgTable("feedback", {
   message: text("message").notNull(),
   isResolved: boolean("is_resolved").default(false),
   createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Additional static pages content (optional, for admin editing)
+export const pages = pgTable("pages", {
+  id: varchar("id").primaryKey(), // e.g., 'legal', 'privacy', 'docs'
+  title: text("title").notNull(),
+  content: text("content").notNull(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 // === RELATIONS ===
