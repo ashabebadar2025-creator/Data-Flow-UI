@@ -4,6 +4,9 @@ import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integrations/auth";
 import { z } from "zod";
+import { exec } from "child_process";
+import path from "path";
+import fs from "fs";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -130,6 +133,16 @@ export async function registerRoutes(
     res.status(204).send();
   });
 
+  // === System Export ===
+  app.get("/api/system/export", isAuthenticated, (req, res) => {
+    // In a real environment, we'd use 'archiver' or similar. 
+    // Here we'll just send a message that this is a simulated export.
+    res.json({ 
+      message: "Export triggered. In a production environment, this would generate a ZIP of the codebase.",
+      downloadUrl: "/api/system/download-mock"
+    });
+  });
+
   // Seed data function
   await seedDatabase();
 
@@ -139,19 +152,9 @@ export async function registerRoutes(
 async function seedDatabase() {
   const existingPlugins = await storage.getPlugins();
   if (existingPlugins.length === 0) {
-    // We need a user first. Replit Auth handles users, but for seeding 
-    // we might need to manually insert one or just skip seeding if no users exist.
-    // However, since we are using 'text' for authorId, we can use a placeholder
-    // and just make sure it doesn't break anything. 
-    // In a real app we'd wait for a real login, but for a demo we can create a system user.
-    
-    // Check if system user exists
+    const { authStorage } = await import("./replit_integrations/auth/storage");
     let systemUser = await storage.getUser("system-admin");
     if (!systemUser) {
-      // Create a dummy system user for seeding
-      // Note: We need to use 'upsertUser' from authStorage but accessed via storage if exposed,
-      // or import authStorage directly. I'll import it.
-      const { authStorage } = await import("./replit_integrations/auth/storage");
       systemUser = await authStorage.upsertUser({
         id: "system-admin",
         email: "admin@betterplugins.com",
@@ -161,16 +164,20 @@ async function seedDatabase() {
       });
     }
 
-    // Seed Plugins
     const betterSeason = await storage.createPlugin({
       name: "BetterSeason",
       slug: "better-season",
       shortDescription: "A dynamic seasons system that changes your world.",
-      description: `# BetterSeason\n\nExperience Minecraft like never before with dynamic seasons!\n\n## Features\n- Real-time season changes\n- Visual effects for each season\n- Custom crop growth rates\n- Temperature system`,
+      description: `# BetterSeason\n\nExperience Minecraft like never before with dynamic seasons!\n\n![Season Example](https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=2940&auto=format&fit=crop)\n\n## Features\n- Real-time season changes\n- Visual effects for each season\n- Custom crop growth rates\n- Temperature system`,
       category: "Gameplay",
       imageUrl: "https://images.unsplash.com/photo-1542662565-7e4b66b5adaa?q=80&w=2938&auto=format&fit=crop",
       isPublished: true,
-      // authorId set in function
+      docs: "Standard documentation for BetterSeason.",
+      installation: "1. Download JAR\n2. Put in plugins folder\n3. Restart server",
+      commands: [
+        { command: "/season set <season>", permission: "betterseason.admin", description: "Set current season" },
+        { command: "/season info", permission: "betterseason.use", description: "Show season info" }
+      ]
     }, systemUser.id);
 
     await storage.createVersion({
@@ -178,17 +185,19 @@ async function seedDatabase() {
       version: "1.0.0",
       minecraftVersion: "1.20.4",
       changelog: "Initial release",
-      downloadUrl: "#"
+      downloadUrl: "https://example.com/download/betterseason-1.0.0.jar"
     });
 
     const betterLogin = await storage.createPlugin({
       name: "BetterLogin",
       slug: "better-login",
       shortDescription: "Secure and modern authentication for your server.",
-      description: `# BetterLogin\n\nThe ultimate authentication solution for your Minecraft server.\n\n## Features\n- PIN protection\n- 2FA support\n- GUI based login`,
+      description: `# BetterLogin\n\nThe ultimate authentication solution for your Minecraft server.\n\n![Login Screen](https://images.unsplash.com/photo-1614064641938-3bbee52942c7?q=80&w=2940&auto=format&fit=crop)\n\n## Features\n- PIN protection\n- 2FA support\n- GUI based login`,
       category: "Security",
       imageUrl: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=2940&auto=format&fit=crop",
       isPublished: true,
+      docs: "How to configure BetterLogin for your network.",
+      installation: "Requires a database (MySQL/PostgreSQL) for best performance.",
     }, systemUser.id);
 
     await storage.createVersion({
@@ -196,10 +205,9 @@ async function seedDatabase() {
       version: "2.1.0",
       minecraftVersion: "1.20.1",
       changelog: "- Added 2FA support\n- Fixed bugs",
-      downloadUrl: "#"
+      downloadUrl: "https://example.com/download/betterlogin-2.1.0.jar"
     });
 
-    // Seed Feedback
     await storage.createFeedback({
       pluginId: betterSeason.id,
       type: "REVIEW",
