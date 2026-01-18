@@ -133,8 +133,14 @@ export async function registerRoutes(
   // === System Export ===
   app.get("/api/system/export", isAuthenticated, (req, res) => {
     res.json({ 
-      message: "Export triggered. Please use the Replit 'Download as ZIP' feature in the three-dot menu next to the project name.",
-      instruction: "Click the project name -> Download as ZIP"
+      message: "To push this to GitHub, follow these steps:",
+      steps: [
+        "1. Click on the project name in the top left corner of the Replit editor.",
+        "2. Select 'Download as ZIP' to get the full project source code.",
+        "3. Unzip the file and initialize a git repository: 'git init'.",
+        "4. Create a new repository on GitHub.",
+        "5. Follow GitHub's instructions to push your existing repository."
+      ]
     });
   });
 
