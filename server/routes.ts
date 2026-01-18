@@ -4,9 +4,6 @@ import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integrations/auth";
 import { z } from "zod";
-import { exec } from "child_process";
-import path from "path";
-import fs from "fs";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -135,11 +132,9 @@ export async function registerRoutes(
 
   // === System Export ===
   app.get("/api/system/export", isAuthenticated, (req, res) => {
-    // In a real environment, we'd use 'archiver' or similar. 
-    // Here we'll just send a message that this is a simulated export.
     res.json({ 
-      message: "Export triggered. In a production environment, this would generate a ZIP of the codebase.",
-      downloadUrl: "/api/system/download-mock"
+      message: "Export triggered. Please use the Replit 'Download as ZIP' feature in the three-dot menu next to the project name.",
+      instruction: "Click the project name -> Download as ZIP"
     });
   });
 
