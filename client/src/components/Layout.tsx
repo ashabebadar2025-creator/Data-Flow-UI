@@ -172,24 +172,24 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li><Link href="/plugins" className="hover:text-primary transition-colors">Browse Plugins</Link></li>
                 <li><Link href="/feedback" className="hover:text-primary transition-colors">Feedback</Link></li>
-                <li><Link href="#" className="hover:text-primary transition-colors">Changelog</Link></li>
+                <li><Link href="/changelog" className="hover:text-primary transition-colors">Changelog</Link></li>
               </ul>
             </div>
 
             <div>
               <h3 className="font-semibold mb-4 text-white">Resources</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><Link href="#" className="hover:text-primary transition-colors">Documentation</Link></li>
-                <li><Link href="#" className="hover:text-primary transition-colors">API Reference</Link></li>
-                <li><Link href="#" className="hover:text-primary transition-colors">Community Guidelines</Link></li>
+                <li><Link href="/docs" className="hover:text-primary transition-colors">Documentation</Link></li>
+                <li><Link href="/api" className="hover:text-primary transition-colors">API Reference</Link></li>
+                <li><Link href="/guidelines" className="hover:text-primary transition-colors">Community Guidelines</Link></li>
               </ul>
             </div>
 
             <div>
               <h3 className="font-semibold mb-4 text-white">Legal</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><Link href="#" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
-                <li><Link href="#" className="hover:text-primary transition-colors">Terms of Service</Link></li>
+                <li><Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
+                <li><Link href="/terms" className="hover:text-primary transition-colors">Terms of Service</Link></li>
               </ul>
             </div>
           </div>
