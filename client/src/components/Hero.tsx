@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Link } from "wouter";
+import logoPng from "@assets/chatgpt-image-latest_(20251216)_b_REMOVE_THIS_IMAGE_BA_1768731923334.png";
 
 export function Hero() {
   return (
@@ -13,6 +14,27 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
+            <div className="flex justify-center mb-8">
+              <motion.div
+                initial={{ scale: 0.8, rotate: -10 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ 
+                  type: "spring",
+                  stiffness: 260,
+                  damping: 20,
+                  delay: 0.2
+                }}
+                className="w-32 h-32 md:w-40 md:h-40 relative group"
+              >
+                <div className="absolute inset-0 bg-primary/20 rounded-3xl blur-2xl group-hover:bg-primary/30 transition-colors" />
+                <img 
+                  src={logoPng} 
+                  alt="BetterPlugins" 
+                  className="w-full h-full object-contain relative z-10 drop-shadow-2xl"
+                />
+              </motion.div>
+            </div>
+
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6">
               <Sparkles className="w-4 h-4" />
               <span>Premium Minecraft Plugins</span>

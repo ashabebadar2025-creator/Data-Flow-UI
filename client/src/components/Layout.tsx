@@ -2,6 +2,7 @@ import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import logoPng from "@assets/chatgpt-image-latest_(20251216)_b_REMOVE_THIS_IMAGE_BA_1768731923334.png";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -33,8 +34,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center gap-2 font-display font-bold text-xl tracking-tight">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-emerald-600 flex items-center justify-center shadow-lg shadow-primary/20">
-                <Package className="w-5 h-5 text-white" />
+              <div className="w-10 h-10 overflow-hidden rounded-lg shadow-lg shadow-primary/20">
+                <img src={logoPng} alt="BetterPlugins Logo" className="w-full h-full object-cover" />
               </div>
               <span className="text-white">Better<span className="text-primary">Plugins</span></span>
             </Link>
@@ -156,7 +157,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="space-y-4">
               <div className="flex items-center gap-2 font-display font-bold text-lg">
-                <Package className="w-5 h-5 text-primary" />
+                <div className="w-6 h-6 overflow-hidden rounded shadow-sm">
+                  <img src={logoPng} alt="Logo" className="w-full h-full object-cover" />
+                </div>
                 <span>BetterPlugins</span>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed">
