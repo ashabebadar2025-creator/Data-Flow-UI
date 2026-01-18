@@ -40,12 +40,14 @@ export function Hero() {
               <span>Premium Minecraft Plugins</span>
             </div>
             
-            <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-7xl leading-tight mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
-              Level Up Your <br />
-              <span className="text-primary">Server Experience</span>
+            <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-7xl leading-tight mb-2 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
+              BETTERPLUGINS <span className="text-primary">HUB</span>
             </h1>
+            <h2 className="text-xl sm:text-2xl font-display font-semibold mb-6 text-white/80">
+              Level Up Your Server Experience
+            </h2>
             
-            <p className="text-lg sm:text-xl text-muted-foreground mb-10 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-lg text-muted-foreground mb-10 leading-relaxed max-w-2xl mx-auto">
               Discover, download, and manage the best plugins for your Minecraft server. 
               Verified quality, secure code, and dedicated support.
             </p>
@@ -68,7 +70,27 @@ export function Hero() {
       </div>
       
       {/* Background Elements */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-[1000px] max-h-[1000px] bg-gradient-to-tr from-primary/10 via-secondary/5 to-transparent rounded-full blur-[100px] pointer-events-none opacity-50" />
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <motion.div 
+          animate={{ 
+            scale: [1, 1.2, 1],
+            rotate: [0, 90, 0],
+            opacity: [0.3, 0.5, 0.3]
+          }}
+          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/10 rounded-full blur-[120px]" 
+        />
+        <motion.div 
+          animate={{ 
+            scale: [1.2, 1, 1.2],
+            rotate: [0, -90, 0],
+            opacity: [0.2, 0.4, 0.2]
+          }}
+          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+          className="absolute top-1/4 left-1/3 w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[100px]" 
+        />
+        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-[0.03]" />
+      </div>
     </section>
   );
 }
