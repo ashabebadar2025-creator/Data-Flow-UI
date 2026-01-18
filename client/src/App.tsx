@@ -9,6 +9,7 @@ import Plugins from "@/pages/Plugins";
 import PluginDetail from "@/pages/PluginDetail";
 import Feedback from "@/pages/Feedback";
 import Admin from "@/pages/Admin";
+import Account from "@/pages/Account";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -21,6 +22,7 @@ function Router() {
         <Route path="/plugins/:slug" component={PluginDetail} />
         <Route path="/feedback" component={Feedback} />
         <Route path="/admin" component={Admin} />
+        <Route path="/account" component={Account} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

@@ -2,16 +2,21 @@ import { Hero } from "@/components/Hero";
 import { PluginCard } from "@/components/PluginCard";
 import { usePlugins } from "@/hooks/use-plugins";
 import { Loader2, Zap, Shield, Heart } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useAnimationControls } from "framer-motion";
+import { useEffect, useState } from "react";
 
 export default function Home() {
   const { data: plugins, isLoading } = usePlugins();
+  const [isHovered, setIsHovered] = useState(false);
 
-  // Show only 3 plugins on home page
+  // Show only 3 plugins on home page featured section
   const featuredPlugins = plugins?.slice(0, 3) || [];
+  
+  // Use all plugins for the scrolling marquee
+  const marqueePlugins = plugins || [];
 
   return (
-    <div className="pb-20">
+    <div className="pb-20 overflow-hidden">
       <Hero />
       
       {/* Features Grid */}
@@ -80,6 +85,43 @@ export default function Home() {
           </div>
         )}
       </section>
+
+      {/* Scrolling Marquee Section */}
+      {!isLoading && marqueePlugins.length > 0 && (
+        <section className="py-20 bg-black/40 border-t border-white/5">
+          <div className="container mx-auto px-4 mb-10">
+            <h2 className="text-2xl font-display font-bold text-center">More Discoveries</h2>
+          </div>
+          
+          <div 
+            className="relative flex overflow-hidden group"
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+          >
+            <motion.div
+              className="flex gap-6 py-4 px-6"
+              animate={{
+                x: isHovered ? undefined : [0, -1035], // Width of items + gap
+              }}
+              transition={{
+                x: {
+                  repeat: Infinity,
+                  repeatType: "loop",
+                  duration: 25,
+                  ease: "linear",
+                },
+              }}
+            >
+              {/* Duplicate the list for seamless loop */}
+              {[...marqueePlugins, ...marqueePlugins, ...marqueePlugins].map((plugin, i) => (
+                <div key={`${plugin.id}-${i}`} className="w-80 flex-shrink-0">
+                  <PluginCard plugin={plugin} />
+                </div>
+              ))}
+            </motion.div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
